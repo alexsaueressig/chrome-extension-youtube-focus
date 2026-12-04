@@ -1,0 +1,74 @@
+/* YouTube Focus Mode: edge-to-edge full canvas player overlay */
+
+html.yt-focus-active,
+html.yt-focus-active body {
+  overflow: hidden !important;
+}
+
+/* Ensure YouTube's fixed header, sidebar, and player wrappers do not trap stacking contexts */
+html.yt-focus-active #masthead-container {
+  z-index: 0 !important;
+}
+
+html.yt-focus-active ytd-watch-flexy #player-container,
+html.yt-focus-active ytd-watch-flexy #player-container-inner,
+html.yt-focus-active ytd-watch-flexy #player-container-outer,
+html.yt-focus-active ytd-watch-flexy #player,
+html.yt-focus-active ytd-watch-flexy #primary,
+html.yt-focus-active ytd-watch-flexy #primary-inner,
+html.yt-focus-active ytd-watch-flexy #secondary,
+html.yt-focus-active ytd-watch-flexy #full-bleed-container,
+html.yt-focus-active ytd-watch-flexy #player-full-bleed-container {
+  view-transition-name: none !important;
+  z-index: auto !important;
+  overflow: visible !important;
+}
+
+/* Promote the watch page player to an edge-to-edge overlay above sidebar and all page UI */
+html.yt-focus-active ytd-watch-flexy:not([miniplayer-active]) ytd-player#ytd-player {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background-color: #000 !important;
+  z-index: 2147483647 !important;
+  overflow: hidden !important;
+}
+
+html.yt-focus-active ytd-watch-flexy:not([miniplayer-active]) ytd-player#ytd-player > #container,
+html.yt-focus-active ytd-watch-flexy:not([miniplayer-active]) ytd-player#ytd-player #movie_player {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+}
+
+html.yt-focus-active ytd-watch-flexy:not([miniplayer-active]) #movie_player .html5-video-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+html.yt-focus-active ytd-watch-flexy:not([miniplayer-active]) #movie_player video.html5-main-video {
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  object-fit: contain !important;
+}
+
+html.yt-focus-active ytd-watch-flexy:not([miniplayer-active]) #movie_player .ytp-chrome-bottom {
+  width: calc(100% - 24px) !important;
+  left: 12px !important;
+}
